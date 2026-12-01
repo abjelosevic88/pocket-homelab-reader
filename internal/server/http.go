@@ -132,6 +132,7 @@ func (s *Server) Router() http.Handler {
 			r.Post("/import", s.handleImport)
 			r.Post("/import/opml", s.handleImportOPMLText)
 			r.Get("/pocket/portable", portable.Handler())
+			r.Get("/pocket/records", s.records().Handler()) // pocket:records (records.go)
 
 			// what Pocket Search, Day and Hub ask every app (capabilities.go)
 			r.Get("/pocket/search", core.SearchHandler(s.pocketSearch))

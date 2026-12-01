@@ -51,6 +51,8 @@ JSON over HTTP under `/api/v1`. Authenticate with the session cookie, a personal
 
 `GET /pocket/portable` describes these for Pocket Move: exports under the link scope `move:export`, imports under `move:import`.
 
+`GET /pocket/records` (link scope `pocket:records`, for Pocket Insights; this route only) lists, in the Pocket SDK's listed-fields format (`pocket-records/1`, schema 1), only these fields: every article you saved, read, starred or highlighted (unread feed posts are left out) with `id`, `title`, `site`, `domain`, `feed_id`, `feed`, `kind` (page | post), `status`, `saved`, `read`, `starred`, `archived`, `date` (read, else saved, else added), `published_at`, `added_at`, `saved_at`, `read_at`, `starred_at`, `archived_at`, `updated_at`, `progress`, `words`, `minutes`, `tags`, `highlights`, `lang`, `media_type`, `source`; each highlight's `id`, `article_id`, `color`, `position`, `created_at`, `updated_at`; each feed's `id`, `title`, `domain`, `folder`, `kind`, `paused`, `posts`, `unread`, `created_at`. Never an article's text or excerpt, your notes, AI summaries, highlights' text or full web addresses.
+
 ## Google Reader API
 
 At `/api/greader.php` (and `/api/greader`), for RSS apps: `accounts/ClientLogin` (Email + a personal token as Passwd), `reader/api/0/{token, user-info, subscription/list, subscription/edit, subscription/quickadd, tag/list, unread-count, stream/items/ids, stream/items/contents, stream/contents/…, edit-tag, mark-all-as-read, rename-tag, disable-tag}`. Folders are labels; the read-later list is the label `Read later`.
